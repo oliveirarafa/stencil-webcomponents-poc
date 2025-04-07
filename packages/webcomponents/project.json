@@ -1,0 +1,69 @@
+{
+  "name": "webcomponents",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/webcomponents/src",
+  "projectType": "library",
+  "tags": [
+    "components",
+    "govbr-ds",
+    "webcomponents",
+    "publishable"
+  ],
+  "namedInputs": {
+    "production": [
+      "default",
+      "{projectRoot}/custom-elements-manifest.json",
+      "!{projectRoot}/**/*.mdx",
+      "!{projectRoot}/**/*.e2e.ts",
+      "!{projectRoot}/**/*.spec.ts",
+      "!{projectRoot}/tsconfig.spec.json",
+      "!{projectRoot}/jest.config.ts",
+      "!{projectRoot}/.eslintrc.json"
+    ]
+  },
+  "targets": {
+    "start": {
+      "executor": "@nxext/stencil:serve",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "projectType": "library",
+        "tsConfig": "{projectRoot}/tsconfig.lib.json",
+        "configPath": "{projectRoot}/stencil.config.ts",
+        "outputPath": "dist/webcomponents",
+        "verbose": true,
+        "watch": true,
+        "dev": true,
+        "noOpen": true
+      }
+    },
+    "build": {
+      "executor": "@nxext/stencil:build",
+      "inputs": [
+        "!{projectRoot}/**/*.md"
+      ],
+      "outputs": [
+        "{options.outputPath}",
+        "{workspaceRoot}/packages/angular/src/stencil-generated",
+        "{workspaceRoot}/packages/angular/standalone/src/stencil-generated",
+        "{workspaceRoot}/packages/react/src/stencil-generated/components.ts",
+        "{workspaceRoot}/packages/react/ssr/stencil-generated/components.ts",
+        "{workspaceRoot}/packages/vue/src/stencil-generated/components.ts"
+      ],
+      "options": {
+        "projectType": "library",
+        "tsConfig": "{projectRoot}/tsconfig.lib.json",
+        "configPath": "{projectRoot}/stencil.config.ts",
+        "outputPath": "dist/webcomponents",
+        "ci": true
+      },
+      "configurations": {
+        "production": {
+          "dev": false,
+          "prod": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<div class="br-divider mb-2x"></div>
+<div class="d-flex justify-content-evenly mt-5 p-4" style="flex-direction: column">
+  <h4>default</h4>
+  <br-step layout="horizontal" mode="step" timeline progression-type="linear">
+    <br-step-item></br-step-item>
+    <br-step-item></br-step-item>
+    <br-step-item></br-step-item>
+    <br-step-item></br-step-item>
+  </br-step>
+  <h4>no-content</h4>
+  <br-step layout="horizontal" mode="step" content-type="no-content" timeline>
+    <br-step-item></br-step-item>
+    <br-step-item></br-step-item>
+    <br-step-item></br-step-item>
+    <br-step-item></br-step-item>
+  </br-step>
+  <h4>br-icon</h4>
+  <br-step layout="horizontal" mode="step" content-type="br-icon" timeline>
+    <br-step-item br-icon-aria="explicação do passo com icone" br-icon-name="fa-lock"></br-step-item>
+    <br-step-item br-icon-aria="explicação do passo com icone" br-icon-name="fa-truck"></br-step-item>
+    <br-step-item br-icon-aria="explicação do passo com icone" br-icon-name="fa-credit-card"></br-step-item>
+    <br-step-item br-icon-aria="explicação do passo com icone" br-icon-name="fa-check"></br-step-item>
+  </br-step>
+  <h4>slotted</h4>
+  <br-step layout="horizontal" mode="step" content-type="slotted" timeline>
+    <br-step-item> <span slot="content-area"> teste </span> </br-step-item>
+    <br-step-item> <span slot="content-area"> II </span> </br-step-item>
+    <br-step-item> <span slot="content-area"> III </span> </br-step-item>
+    <br-step-item> <span slot="content-area"> IV </span> </br-step-item>
+  </br-step>
+</div>

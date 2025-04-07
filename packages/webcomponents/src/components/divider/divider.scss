@@ -1,0 +1,111 @@
+// @import "~@govbr-ds/core/src/components/divider/divider";
+
+:host {
+  display: block;
+
+  .br-divider {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    border: none;
+    background-color: transparent;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: var(--divider-size, 1px) solid var(--border-color, black);
+    }
+
+    &.dashed {
+      border-top: none;
+      background: none;
+      &::before,
+      &::after {
+        border-top: var(--divider-size, 1px) dashed var(--border-color);
+      }
+
+      &.vertical {
+        border-right: var(--divider-size, 1px) dashed var(--border-color);
+        border-top: none;
+        &::before,
+        &::after {
+          border-right: var(--divider-size, 1px) dashed var(--border-color);
+          border-top: none;
+        }
+      }
+    }
+
+    &.vertical {
+      flex-direction: column;
+      height: 100%;
+      width: auto;
+      margin: 0 10px;
+      align-self: stretch;
+      border-right-width: var(--divider-size);
+      border-top-width: 0;
+
+      &::before,
+      &::after {
+        border-right: var(--divider-size, 1px) solid var(--border-color, black);
+        border-top: none;
+        margin: 0;
+      }
+    }
+
+    &.small {
+      --divider-size: var(--surface-width-sm);
+    }
+
+    &.medium {
+      --divider-size: var(--surface-width-md);
+    }
+
+    &.large {
+      --divider-size: var(--surface-width-lg);
+    }
+
+    &.divider-left {
+      justify-content: flex-start;
+
+      &::before {
+        flex: 0 0 0px;
+        margin-right: var(--spacing-scale-base);
+      }
+    }
+
+    &.divider-center {
+      justify-content: center;
+    }
+
+    &.divider-right {
+      justify-content: flex-end;
+
+      &::after {
+        flex: 0 0 0px;
+        margin-left: var(--spacing-scale-base);
+      }
+    }
+  }
+
+  .divider-left::after,
+  .divider-center::before,
+  .divider-center::after,
+  .divider-right::before {
+    margin: 0 var(--spacing-scale-base);
+  }
+
+  .divider-left::before {
+    margin-right: var(--spacing-scale-base);
+  }
+
+  .divider-right::after {
+    margin-left: var(--spacing-scale-base);
+  }
+
+  :host(:empty)::before,
+  :host(:empty)::after {
+    margin: 0;
+  }
+}

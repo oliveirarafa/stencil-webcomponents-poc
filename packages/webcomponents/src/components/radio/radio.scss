@@ -1,0 +1,16 @@
+@import "~@govbr-ds/core/src/components/radio/radio";
+
+@include radio-checked;
+
+:host {
+  display: block;
+
+  .br-radio.hidden-label {
+    label {
+      padding-left: calc(var(--checkbox-size) + var(--surface-width-md) * 2);
+      text-indent: -10000px;
+      white-space: nowrap;
+      width: 0;
+    }
+  }
+}

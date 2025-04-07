@@ -1,0 +1,22 @@
+{
+  "name": "vue",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/vue/src",
+  "projectType": "library",
+  "tags": ["wrapper", "vue", "govbr-ds", "webcomponents", "publishable"],
+  "implicitDependencies": ["webcomponents"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "clean": true,
+        "outputPath": "dist/vue",
+        "main": "packages/vue/src/index.ts",
+        "tsConfig": "packages/vue/tsconfig.lib.json",
+        "assets": ["packages/vue/README.md"]
+      },
+      "dependsOn": [{ "target": "build", "projects": "webcomponents" }]
+    }
+  }
+}

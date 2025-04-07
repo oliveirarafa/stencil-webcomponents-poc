@@ -1,0 +1,22 @@
+{
+  "name": "react",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/react/src",
+  "projectType": "library",
+  "tags": ["wrapper", "react", "govbr-ds", "webcomponents", "publishable"],
+  "implicitDependencies": ["webcomponents"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "clean": true,
+        "main": "packages/react/src/index.ts",
+        "assets": ["packages/react/README.md"],
+        "outputPath": "dist/react",
+        "project": "packages/react/package.json",
+        "tsConfig": "packages/react/tsconfig.lib.json"
+      },
+      "dependsOn": [{ "target": "build", "projects": "webcomponents" }]
+    }
+  }
+}

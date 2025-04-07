@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  width: 100%;
+
+  .br-collapse br-icon {
+    color: var(--interactive);
+  }
+
+  details {
+    width: 100%;
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 8px 12px;
+      height: 48px;
+      outline: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+  }
+
+  details summary:focus-visible {
+    outline-color: var(--focus);
+    outline-style: var(--focus-style);
+    outline-width: var(--focus-width);
+  }
+}
+
+.br-collapse .trigger {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus-visible {
+    background-image: linear-gradient(rgba(var(--color-rgb), var(--hover)), rgba(var(--color-rgb), var(--hover)));
+  }
+}
+
+.br-collapse .trigger-content {
+  flex: 1 1 auto !important;
+}
+
+.br-collapse .content {
+  transition: height 0.3s;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

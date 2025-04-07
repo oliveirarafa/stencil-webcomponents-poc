@@ -1,0 +1,31 @@
+{
+  "name": "@govbr-ds/webcomponents-react",
+  "version": "2.0.0-next.58",
+  "description": "Wrapper React para a biblioteca de Web Components do GovBR-DS.",
+  "keywords": [
+    "design system",
+    "govbr-ds",
+    "web components",
+    "react"
+  ],
+  "homepage": "https://gov.br/ds/webcomponents",
+  "bugs": {
+    "url": "https://gitlab.com/govbr-ds/bibliotecas/wbc/govbr-ds-wbc/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@gitlab.com:govbr-ds/bibliotecas/wbc/govbr-ds-wbc.git"
+  },
+  "license": "MIT",
+  "author": "SERPRO (http://serpro.gov.br/)",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "dependencies": {
+    "@govbr-ds/webcomponents": "2.0.0-next.58",
+    "@stencil/react-output-target": "^0.8.2"
+  },
+  "publishConfig": {
+    "directory": "../../dist/react"
+  }
+}

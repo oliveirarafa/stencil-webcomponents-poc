@@ -1,0 +1,10 @@
+@import "~@govbr-ds/core/src/components/avatar/avatar";
+
+:host {
+  display: block;
+
+  /**
+   * @prop --border-radius: Border radius of the avatar and inner image
+   */
+  border-radius: var(--border-radius);
+}

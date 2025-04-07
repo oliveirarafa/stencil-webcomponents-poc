@@ -1,0 +1,60 @@
+@import "../../../../../node_modules/@govbr-ds/core/src/components/step/step.scss";
+
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+::slotted([disabled]) {
+  opacity: 1 !important;
+}
+
+.step-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow: auto;
+  flex-grow: 1;
+}
+
+.step-container:focus-visible {
+  outline-color: var(--focus);
+  outline-offset: var(--focus-offset);
+  outline-style: var(--focus-style);
+  outline-width: var(--focus-width);
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.vertical {
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vertical.label-right {
+  align-items: start;
+  padding-left: 20px;
+}
+
+.vertical.label-left {
+  align-items: start;
+  padding-right: 20px;
+}
+
+::slotted(.linha) {
+  width: 100px;
+  height: 2px;
+  display: flex;
+  align-items: center;
+  background-color: var(--interactive);
+}
+
+::slotted(*) {
+  flex: 1;
+  min-width: 0;
+}

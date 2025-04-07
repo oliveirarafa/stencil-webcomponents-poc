@@ -1,0 +1,95 @@
+@import "~@govbr-ds/core/src/components/breadcrumb/breadcrumb";
+@import "~@govbr-ds/core/src/partial/scss/configs/icons";
+@import "~@govbr-ds/core/src/components/button/button";
+@import "~@govbr-ds/core/src/components/list/list";
+@import "~@govbr-ds/core/src/components/item/item";
+@import "~@govbr-ds/core/src/components/divider/divider";
+
+:host {
+  display: block;
+}
+
+:host(:hover) {
+  .tooltip-box {
+    opacity: 1;
+  }
+}
+
+.br-breadcrumb {
+  .br-icon {
+    color: #cccccc;
+  }
+
+  .br-icon,
+  .mobile-active-page {
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-crumb-list {
+    display: none;
+    position: absolute;
+    width: 200px;
+    box-shadow: var(--surface-shadow-sm);
+  }
+
+  .mobile-crumb-list.show {
+    display: block;
+    top: 100%;
+    z-index: 999;
+  }
+
+  .buttonFolderGroup,
+  .buttonFolderGroup span {
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-active-page span:focus:focus-visible {
+    outline-color: var(--focus);
+    outline-offset: var(--focus-offset);
+    outline-style: var(--focus-style);
+    outline-width: var(--focus-width);
+  }
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+
+  span {
+    display: flex;
+    align-items: center;
+  }
+}
+
+// tooltip
+
+.tooltip-box {
+  position: fixed;
+  background: #1351b4;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #1351b4;
+  }
+}

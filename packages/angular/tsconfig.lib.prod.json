@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.lib.json",
+  "angularCompilerOptions": {
+    "annotateForClosureCompiler": true,
+    "compilationMode": "partial",
+    "enableResourceInlining": true,
+    "flatModuleId": "@govbr-ds/webcomponents-angular",
+    "flatModuleOutFile": "core.js",
+    "skipTemplateCodegen": true,
+    "strictMetadataEmit": true,
+    "strictTemplates": true
+  },
+  "compilerOptions": {
+    "declarationMap": false,
+    "removeComments": false,
+    "useDefineForClassFields": false
+  }
+}
